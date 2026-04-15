@@ -65,32 +65,6 @@ travel-explorer/
 
 ---
 
-## 📸 Screenshots
-
-*(Add your project screenshots here)*
-
----
-
-## ⚙️ How to Run Locally
-
-1. Clone the repository
-
-```bash
-git clone https://github.com/your-username/travel-explorer.git
-```
-
-2. Open folder
-
-```bash
-cd travel-explorer
-```
-
-3. Run the project
-
-* Simply open `index.html` in your browser
-
----
-
 ## 💡 Future Improvements
 
 * 🔍 Search functionality
