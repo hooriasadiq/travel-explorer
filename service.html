@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Travel Explorer</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background-color: #f8f9fa;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--primary);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background-color: var(--primary);
+            padding: 10px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: white !important;
+        }
+        
+        .navbar-nav .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: var(--secondary) !important;
+        }
+        
+        .navbar-nav .nav-link.active {
+            color: var(--secondary) !important;
+        }
+        
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary);
+            transition: width 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0 80px;
+            color: white;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Section Styles */
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .section-title h2 {
+            font-weight: 700;
+            color: var(--primary);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Services Grid */
+        .service-card {
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            background-color: white;
+            text-align: center;
+            padding: 40px 30px;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .service-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--secondary), #2980b9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: linear-gradient(135deg, var(--accent), #c0392b);
+        }
+        
+        .service-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+        
+        .service-description {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .service-features {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+        
+        .service-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .service-feature i {
+            color: var(--success);
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .btn-service {
+            background-color: var(--secondary);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-service:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        /* Process Section */
+        .process-section {
+            background-color: var(--light);
+            padding: 80px 0;
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+        
+        .process-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary), #2980b9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 90px;
+            left: 60%;
+            width: 80%;
+            height: 2px;
+            background-color: var(--secondary);
+            z-index: 1;
+        }
+        
+        .process-step:last-child::before {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .process-step::before {
+                display: none;
+            }
+        }
+        
+        .process-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .process-description {
+            color: #555;
+        }
+        
+        /* Why Choose Us */
+        .feature-box {
+            display: flex;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: var(--secondary);
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+        
+        .feature-content h4 {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .feature-content p {
+            color: #555;
+            margin-bottom: 0;
+        }
+        
+        /* Pricing Section */
+        .pricing-section {
+            background: linear-gradient(rgba(44, 62, 80, 0.05), rgba(44, 62, 80, 0.05));
+            padding: 80px 0;
+        }
+        
+        .pricing-card {
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            background-color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .pricing-card.popular {
+            transform: scale(1.05);
+            border: 2px solid var(--secondary);
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        
+        .pricing-header {
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+        }
+        
+        .pricing-card.popular .pricing-header {
+            background: linear-gradient(135deg, var(--secondary), #2980b9);
+        }
+        
+        .pricing-title {
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .pricing-period {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .pricing-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .pricing-features {
+            padding: 30px 20px;
+        }
+        
+        .pricing-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .pricing-feature i {
+            color: var(--success);
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .pricing-feature.disabled {
+            color: #bdc3c7;
+        }
+        
+        .pricing-feature.disabled i {
+            color: #bdc3c7;
+        }
+        
+        .btn-pricing {
+            background-color: var(--secondary);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            width: 80%;
+            margin: 20px auto;
+            display: block;
+        }
+        
+        .pricing-card.popular .btn-pricing {
+            background-color: var(--accent);
+        }
+        
+        .btn-pricing:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .pricing-card.popular .btn-pricing:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), 
+                        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            color: white;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--secondary), #2980b9);
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .cta-description {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn-cta {
+            background-color: white;
+            color: var(--secondary);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-cta:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 20px;
+        }
+        
+        .footer h5 {
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer h5::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+            
+            .pricing-card.popular:hover {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-globe-americas me-2"></i>Travel Explorer
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="destination.html">Destinations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="service.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Services</h1>
+            <p>Discover our comprehensive range of travel services designed to make your journey seamless and unforgettable.</p>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Travel Services</h2>
+                <p class="text-muted">We offer a wide range of services to cater to all your travel needs</p>
+            </div>
+            
+            <div class="row">
+                <!-- Flight Booking -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                        <h3 class="service-title">Flight Booking</h3>
+                        <p class="service-description">Find the best flight deals with our extensive network of airline partners and exclusive discounts.</p>
+                        <div class="service-features">
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Best price guarantee
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Flexible date options
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> 24/7 booking support
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Seat selection assistance
+                            </div>
+                        </div>
+                        <button class="btn btn-service">Learn More</button>
+                    </div>
+                </div>
+                
+                <!-- Hotel Reservations -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-hotel"></i>
+                        </div>
+                        <h3 class="service-title">Hotel Reservations</h3>
+                        <p class="service-description">From luxury resorts to budget-friendly stays, we find the perfect accommodation for your trip.</p>
+                        <div class="service-features">
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Verified hotel reviews
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Best location matching
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Free cancellation options
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Special amenities access
+                            </div>
+                        </div>
+                        <button class="btn btn-service">Learn More</button>
+                    </div>
+                </div>
+                
+                <!-- Tour Planning -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h3 class="service-title">Tour Planning</h3>
+                        <p class="service-description">Customized itineraries crafted by travel experts to ensure you experience the best of each destination.</p>
+                        <div class="service-features">
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Personalized itineraries
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Local expert guides
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Unique experiences
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> 24/7 local support
+                            </div>
+                        </div>
+                        <button class="btn btn-service">Learn More</button>
+                    </div>
+                </div>
+                
+                <!-- Visa Assistance -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-passport"></i>
+                        </div>
+                        <h3 class="service-title">Visa Assistance</h3>
+                        <p class="service-description">Comprehensive visa support services to simplify the documentation and application process.</p>
+                        <div class="service-features">
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Document preparation
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Application submission
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Status tracking
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Expert consultation
+                            </div>
+                        </div>
+                        <button class="btn btn-service">Learn More</button>
+                    </div>
+                </div>
+                
+                <!-- Travel Insurance -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="service-title">Travel Insurance</h3>
+                        <p class="service-description">Comprehensive coverage options to protect your trip investment and ensure peace of mind.</p>
+                        <div class="service-features">
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Trip cancellation
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Medical emergency
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Baggage protection
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> 24/7 emergency assistance
+                            </div>
+                        </div>
+                        <button class="btn btn-service">Learn More</button>
+                    </div>
+                </div>
+                
+                <!-- Transportation -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h3 class="service-title">Transportation</h3>
+                        <p class="service-description">Seamless transportation solutions including rental cars, airport transfers, and local transport.</p>
+                        <div class="service-features">
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Airport transfers
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Car rentals
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Private drivers
+                            </div>
+                            <div class="service-feature">
+                                <i class="fas fa-check"></i> Local transport passes
+                            </div>
+                        </div>
+                        <button class="btn btn-service">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p class="text-muted">Our simple 4-step process to plan your perfect trip</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 animate-on-scroll">
+                    <div class="process-step">
+                        <div class="process-number">1</div>
+                        <h4 class="process-title">Consultation</h4>
+                        <p class="process-description">Share your travel preferences, budget, and requirements with our experts.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 animate-on-scroll">
+                    <div class="process-step">
+                        <div class="process-number">2</div>
+                        <h4 class="process-title">Planning</h4>
+                        <p class="process-description">We create a customized itinerary with flights, accommodation, and activities.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 animate-on-scroll">
+                    <div class="process-step">
+                        <div class="process-number">3</div>
+                        <h4 class="process-title">Booking</h4>
+                        <p class="process-description">We handle all reservations and confirmations for a seamless experience.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 animate-on-scroll">
+                    <div class="process-step">
+                        <div class="process-number">4</div>
+                        <h4 class="process-title">Travel</h4>
+                        <p class="process-description">Enjoy your journey with 24/7 support and assistance throughout your trip.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Us</h2>
+                <p class="text-muted">What sets us apart from other travel agencies</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6 animate-on-scroll">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Expert Travel Consultants</h4>
+                            <p>Our team consists of experienced travel professionals with firsthand knowledge of destinations worldwide.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 animate-on-scroll">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Best Price Guarantee</h4>
+                            <p>We offer competitive pricing and will match any lower price you find for the same travel package.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 animate-on-scroll">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>24/7 Customer Support</h4>
+                            <p>Round-the-clock assistance before, during, and after your trip to address any concerns or emergencies.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 animate-on-scroll">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Travel Protection</h4>
+                            <p>Comprehensive insurance options and safety protocols to ensure your peace of mind throughout your journey.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 animate-on-scroll">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Customized Experiences</h4>
+                            <p>Tailored itineraries that match your interests, preferences, and travel style for a personalized journey.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 animate-on-scroll">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Global Network</h4>
+                            <p>Strong partnerships with hotels, airlines, and local providers worldwide for exclusive access and benefits.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Service Packages</h2>
+                <p class="text-muted">Choose the service level that fits your needs</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <!-- Basic Package -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3 class="pricing-title">Basic</h3>
+                            <div class="pricing-price">$99</div>
+                            <div class="pricing-period">per trip</div>
+                        </div>
+                        <div class="pricing-features">
+                            <div class="pricing-feature">
+                                <i class="fas fa-check"></i> Flight & Hotel Booking
+                            </div>
+                            <div class="pricing-feature">
+                                <i class="fas fa-check"></i> Basic Itinerary Planning
+                            </div>
+                            <div class="pricing-feature">
+                                <i class="fas fa-check"></i> Email Support
+                            </div>
+                            <div class="pricing-feature disabled">
+                                <i class="fas fa-times"></i> 24/7 Emergency Support
+                            </div>
+                            <div class="pricing-feature disabled">
+                                <i class="fas fa-times"></i> Custom Experiences
+                            </div>
+                            <div class="pricing-feature disabled">
+                                <i class="fas fa-times"></i> Local Guide Arrangements
+                            </div>
+                        </div>
+                        <button class="btn btn-pricing">Get Started</button>
+                    </div>
+                </div>
+                
+                <!-- Premium Package -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="pricing-card popular">
+                        <div class="pricing-badge">Most Popular</div>
+                        <div class="pricing-header">
+                            <h3 class="pricing-title">Premium</h3>
+                            <div class="pricing-price">$249</div>
+                            <div class="pricing-period">per trip</div>
+                        </div>
+                        <div class="pricing-features">
+                            <div class="pricing-feature">
+                                <i class="fas fa-check"></i> Everything in Basic
+                            </div>
+                            <div class="pricing-feature">
+                                <i class="fas fa-check"></i> Detailed Itinerary Planning
+                            </div>
+                            <div class="pricing-feature">
+                                <i class="fas fa-check"></i> 24/7 Phone Support
+                            </div>
+                            <div class="pricing-feature">
+                                <i class="fas fa-check"></i> Custom Experiences
+                            </div>
+                            <div class="pricing-feature">
+                                <i class="fas fa-check"></i> Local Guide Arrangements
+                            </div>
+                            <div class="pricing-feature disabled">
+                                <i class="fas fa-times"></i> Dedicated Travel Concierge
+                            </div>
+                        </div>
+                        <button class="btn btn-pricing">Get Started</button>
+                    </div>
+                </div>
+                
+                <!-- Luxury Package -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3 class="pricing-title">Luxury</h3>
+                            <div class="pricing-price">$499</div>
+                            <div class="pricing-period">per trip</div>
+                        </div>
+                        <div class="pricing-features">
+                            <div class="pricing-feature">
+                                <i class="fas fa-check"></i> Everything in Premium
+                            </div>
+                            <div class="pricing-feature">
+                                <i class="fas fa-check"></i> Dedicated Travel Concierge
+                            </div>
+                            <div class="pricing-feature">
+                                <i class="fas fa-check"></i> VIP Airport Services
+                            </div>
+                            <div class="pricing-feature">
+                                <i class="fas fa-check"></i> Exclusive Access Events
+                            </div>
+                            <div class="pricing-feature">
+                                <i class="fas fa-check"></i> Luxury Transportation
+                            </div>
+                            <div class="pricing-feature">
+                                <i class="fas fa-check"></i> Personalized Gifts
+                            </div>
+                        </div>
+                        <button class="btn btn-pricing">Get Started</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 animate-on-scroll">
+                    <div class="stat-item">
+                        <div class="stat-number">10,000+</div>
+                        <div class="stat-label">Happy Travelers</div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 animate-on-scroll">
+                    <div class="stat-item">
+                        <div class="stat-number">150+</div>
+                        <div class="stat-label">Destinations</div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 animate-on-scroll">
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfaction Rate</div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 animate-on-scroll">
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Customer Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Ready to Plan Your Next Adventure?</h2>
+            <p class="cta-description">Let our travel experts create the perfect itinerary for your dream vacation. Contact us today for a free consultation!</p>
+            <button class="btn btn-cta">Get Free Consultation</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>About Travel Explorer</h5>
+                    <p>We are passionate about creating unforgettable travel experiences. Our team of experts works tirelessly to craft perfect journeys for our clients.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="packages.html">Packages</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Travel Street, City, Country</li>
+                        <li><i class="fas fa-phone me-2"></i> +1 234 567 8900</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@travelexplorer.com</li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Our Services</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">Flight Booking</a></li>
+                        <li><a href="#">Hotel Reservations</a></li>
+                        <li><a href="#">Tour Planning</a></li>
+                        <li><a href="#">Visa Assistance</a></li>
+                        <li><a href="#">Travel Insurance</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Travel Explorer. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation on scroll
+            animateOnScroll();
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        });
+
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+
+        // Check on scroll
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>
